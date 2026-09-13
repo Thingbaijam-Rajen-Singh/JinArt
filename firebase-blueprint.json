@@ -1,0 +1,116 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Handmade artwork, pottery, or craft listing",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 200 },
+        "category": { "type": "string", "maxLength": 100 },
+        "price": { "type": "number" },
+        "originalPrice": { "type": "number" },
+        "description": { "type": "string", "maxLength": 2000 },
+        "image": { "type": "string" },
+        "location": { "type": "string", "maxLength": 200 },
+        "sellerId": { "type": "string", "maxLength": 128 },
+        "sellerName": { "type": "string", "maxLength": 150 },
+        "sellerEmail": { "type": "string", "maxLength": 150 },
+        "inStock": { "type": "boolean" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["name", "category", "price", "description", "image", "sellerId", "sellerName"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Purchase request and delivery order placed by a buyer",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 200 },
+        "productImage": { "type": "string" },
+        "productCategory": { "type": "string", "maxLength": 100 },
+        "unitPrice": { "type": "number" },
+        "quantity": { "type": "number" },
+        "shippingFee": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "sellerId": { "type": "string", "maxLength": 128 },
+        "sellerName": { "type": "string", "maxLength": 150 },
+        "sellerEmail": { "type": "string", "maxLength": 150 },
+        "buyerId": { "type": "string", "maxLength": 128 },
+        "buyerName": { "type": "string", "maxLength": 150 },
+        "buyerEmail": { "type": "string", "maxLength": 150 },
+        "shippingAddress": { "type": "object" },
+        "customNotes": { "type": "string", "maxLength": 1000 },
+        "paymentMethod": { "type": "string", "maxLength": 50 },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Accepted", "In Transit", "Delivered", "Declined", "Cancelled"]
+        },
+        "sellerNote": { "type": "string", "maxLength": 500 },
+        "trackingNumber": { "type": "string", "maxLength": 100 },
+        "deliveryMethod": { "type": "string", "maxLength": 100 },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["productId", "productName", "totalAmount", "sellerId", "buyerId", "status", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Real-time alert for sellers and buyers about purchase requests and fulfillment states",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "userEmail": { "type": "string", "maxLength": 150 },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 200 },
+        "productImage": { "type": "string" },
+        "type": {
+          "type": "string",
+          "enum": ["new_buy_request", "sale_accepted", "sale_declined", "order_shipped", "order_delivered", "order_cancelled"]
+        },
+        "title": { "type": "string", "maxLength": 200 },
+        "message": { "type": "string", "maxLength": 1000 },
+        "buyerName": { "type": "string", "maxLength": 150 },
+        "buyerPhone": { "type": "string", "maxLength": 50 },
+        "amount": { "type": "number" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["userId", "type", "title", "message", "read", "createdAt"]
+    },
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 150 },
+        "email": { "type": "string", "maxLength": 150 },
+        "photoURL": { "type": "string" },
+        "isArtisan": { "type": "boolean" },
+        "phone": { "type": "string", "maxLength": 50 },
+        "location": { "type": "string", "maxLength": 150 }
+      },
+      "required": ["uid", "email"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Artworks and handmade products listed for sale"
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Orders and buy requests between collectors and sellers"
+    },
+    "/notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "Real-time notifications sent to sellers and buyers"
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Artisan and collector user profiles"
+    }
+  }
+}

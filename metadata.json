@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Artisans. Handmade Artwork \u0026 Products Marketplace",
+  "description": "An editorial handmade marketplace for authentic paintings, pottery, clay crafts, home decor, and artisan creations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

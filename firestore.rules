@@ -1,0 +1,24 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Users collection
+    match /users/{userId} {
+      allow read, write: if true;
+    }
+
+    // Products collection (Marketplace listings)
+    match /products/{productId} {
+      allow read, write: if true;
+    }
+
+    // Orders & Buy Requests collection (OLX-style P2P sales)
+    match /orders/{orderId} {
+      allow read, write: if true;
+    }
+
+    // Notifications collection (alerts for new buy requests, seller confirmations & delivery updates)
+    match /notifications/{notificationId} {
+      allow read, write: if true;
+    }
+  }
+}
